@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europe trip 2027</title>
-<meta name="claude:search" content="A trip website for a six-person summer trip from Miami to London, Hvar, Mykonos and Madrid in June 2027. Tabs for flights, Airbnbs, food, excursions and travel notes, each flight and stay with its booking link and a copy button for the group chat. Deep Aegean-blue header with a route map, clean white cards below. Like a group travel itinerary or trip planner.">
+<meta name="claude:search" content="A trip website for a six-person summer trip from Miami to London, Hvar, Mykonos and Madrid in June 2027. Tabs for flights, Airbnbs, food, excursions and travel notes, each flight with a booking link for one traveler and a copy button for the group chat, and each stay with its per-person share. Deep Aegean-blue header with a route map, clean white cards below. Like a group travel itinerary or trip planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -106,18 +106,18 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <main class="wrap">
  <section id="flights">
   <h2>Flights and boats</h2>
-  <p class="lead">Live prices from Kiwi.com on December 28, 2026, for 6 adults, each with a bag of up to 25 lb. Where an airline won't take that in the cabin, the price includes a checked bag. Nothing is booked yet, and fares change.</p>
+  <p class="lead">Everyone books their own seat: each link opens the flight on Kiwi.com for 1 traveler with a bag of up to 25 lb. Where an airline won't take that in the cabin, the price includes a checked bag. Prices checked December 28, 2026. Nothing is booked yet, and fares change.</p>
   <div id="flist"></div>
   <div class="btns">
    <button id="copy">Copy flights for the group chat</button>
-   <a class="go" href="https://claude.ai/artifact/GcWenG6CSNmjoEJ8TuzzcC" target="_blank" rel="noopener">Compare other flight options</a>
+   <a class="go" href="https://claude.ai/artifact/GcWenG6CSNmjoEJ8TuzzcC" target="_blank" rel="noopener">Compare other flight options (group prices)</a>
   </div>
   <div id="msg" role="status"></div>
  </section>
 
  <section id="airbnb" hidden>
   <h2>Airbnbs</h2>
-  <p class="lead">Whole places with 3+ bedrooms for 6, all walkable to the center. Prices are Airbnb's totals with fees, seen on December 28, 2026. Our pick is outlined. Two backups follow it.</p>
+  <p class="lead">Whole places with 3+ bedrooms for 6, all walkable to the center. One person books each place for all 6 and the rest pay them back, so each shows your share. Prices are Airbnb's totals with fees, seen on December 28, 2026. Our pick is outlined. Two backups follow it.</p>
   <div id="slist"></div>
  </section>
 
@@ -147,13 +147,13 @@ const N=6,usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const tabs=[['flights','Flights'],['airbnb','Airbnbs'],['food','Food'],['excursions','Excursions'],['misc','Good to know']];
 
 const flights=[
- {date:'Tue Jun 1',sub:'overnight',t:'Miami → London Heathrow',time:'8:55 PM → 10:50 AM (Jun 2)',d:'Nonstop. Flown by American or British Airways, sold as Iberia IB4251.',bag:'25 lb bag fits in the cabin',g:3137,u:'https://kiwi.com/u/d7sn83myrp'},
- {date:'Thu Jun 3',sub:'',t:'London Gatwick → Split',time:'10:45 AM → 2:15 PM',d:'easyJet, nonstop.',bag:'Large cabin bag (15 kg) included, 25 lb fits',g:1461,u:'https://kiwi.com/u/vv2upzf7nx'},
- {boat:1,date:'Thu Jun 3',sub:'afternoon',t:'Boat: Split → Hvar Town',time:'About 3 or 4 PM · 1 hour',d:'Krilo catamaran. The 2:30 PM Jadrolinija boat leaves before we can reach the port. Krilo\'s 2027 times aren\'t out yet. Backup: the car ferry to Stari Grad, then a 20-minute taxi.',eur:'€25 each',u:'https://krilo.hr/en/',ul:'Krilo timetables'},
- {boat:1,date:'Tue Jun 8',sub:'morning',t:'Boat: Hvar Town → Split',time:'11:30 AM → 12:35 PM',d:'Jadrolinija catamaran, line 641.',eur:'€25 each',u:'https://www.jadrolinija.hr/en/travel/split-hvar',ul:'Jadrolinija timetable'},
- {date:'Tue Jun 8',sub:'',t:'Split → Athens → Mykonos',time:'5:55 PM → 11:05 PM',d:'Croatia Airlines OU304, then Aegean A3382. Two tickets: pick up the bags in Athens and check them in again (1¾ h).',bag:'Checked bag included on both flights',g:1749,u:'https://kiwi.com/u/tkjuf6s5ww',tag:'Two tickets'},
- {date:'Sun Jun 13',sub:'',t:'Mykonos → Athens → Madrid',time:'8:50 AM → 1:20 PM',d:'SKY express GQ231 + GQ920, one ticket, 1-hour change in Athens.',bag:'Checked bag included',g:1553,u:'https://kiwi.com/u/9ybpmqwcvs'},
- {date:'Thu Jun 17',sub:'',t:'Madrid → Miami',time:'4:25 PM → 8:05 PM',d:'Nonstop. Flown by Iberia, sold as Finnair AY5641.',bag:'Checked bag included',g:3707,u:'https://kiwi.com/u/zsqg8dk2zb'}
+ {date:'Tue Jun 1',sub:'overnight',t:'Miami → London Heathrow',time:'8:55 PM → 10:50 AM (Jun 2)',d:'Nonstop. Flown by American or British Airways, sold as Iberia IB4251.',bag:'25 lb bag fits in the cabin',p:528,u:'https://kiwi.com/u/yzvjb7ftgt'},
+ {date:'Thu Jun 3',sub:'',t:'London Gatwick → Split',time:'10:45 AM → 2:15 PM',d:'easyJet, nonstop.',bag:'Large cabin bag (15 kg) included, 25 lb fits',p:243,u:'https://kiwi.com/u/k8rrbdu6d8'},
+ {boat:1,date:'Thu Jun 3',sub:'afternoon',t:'Boat: Split → Hvar Town',time:'About 3 or 4 PM · 1 hour',d:'Krilo catamaran. The 2:30 PM Jadrolinija boat leaves before we can reach the port. Krilo\'s 2027 times aren\'t out yet. Backup: the car ferry to Stari Grad, then a 20-minute taxi.',eur:'€25',u:'https://krilo.hr/en/',ul:'Krilo timetables'},
+ {boat:1,date:'Tue Jun 8',sub:'morning',t:'Boat: Hvar Town → Split',time:'11:30 AM → 12:35 PM',d:'Jadrolinija catamaran, line 641.',eur:'€25',u:'https://www.jadrolinija.hr/en/travel/split-hvar',ul:'Jadrolinija timetable'},
+ {date:'Tue Jun 8',sub:'',t:'Split → Athens → Mykonos',time:'5:55 PM → 11:05 PM',d:'Croatia Airlines OU304, then Aegean A3382. Two tickets: pick up the bags in Athens and check them in again (1¾ h).',bag:'Checked bag included on both flights',p:292,u:'https://kiwi.com/u/7bvx25fc49',tag:'Two tickets'},
+ {date:'Sun Jun 13',sub:'',t:'Mykonos → Athens → Madrid',time:'8:50 AM → 1:20 PM',d:'SKY express GQ231 + GQ920, one ticket, 1-hour change in Athens.',bag:'Checked bag included',p:255,u:'https://kiwi.com/u/tt4msnsyzr'},
+ {date:'Thu Jun 17',sub:'',t:'Madrid → Miami',time:'4:25 PM → 8:05 PM',d:'Nonstop. Flown by Iberia, sold as Finnair AY5641.',bag:'Checked bag included',p:605,u:'https://kiwi.com/u/qvvh9n9q3n'}
 ];
 const BOATS=58;
 const AB=(id,i,o)=>`https://www.airbnb.com/rooms/${id}?adults=6&check_in=2027-06-${i}&check_out=2027-06-${o}`;
@@ -223,6 +223,7 @@ const ex=[
   ['Rooftop at Círculo de Bellas Artes','Drinks with a view over Gran Vía.']]}
 ];
 const misc=[
+ ['Booking','Everyone books their own flights from the links on the Flights tab, with their own name and passport details. Book the same flights so we travel together. The two Split–Hvar boats are bought at the port or online.'],
  ['Bags','Everyone brings one bag up to 25 lb. On American, BA and easyJet it goes in the cabin. On Iberia, Croatia Airlines, Aegean and SKY express it must be checked, and that\'s already paid for in the prices here.'],
  ['UK entry','US citizens need a UK Electronic Travel Authorisation (ETA) before flying to London. Apply on the UK government\'s ETA app or website a few weeks ahead.'],
  ['EU entry','Check whether the EU\'s ETIAS travel authorisation has started before you fly. If it has, apply online before the trip. Passports should be valid for at least 3 months after Jun 17, 2027.'],
@@ -230,19 +231,19 @@ const misc=[
  ['Plugs','The UK uses type G plugs. Croatia, Greece and Spain use type C and F. Bring one adapter for each.'],
  ['Driving','For ATVs or scooters in Greece and Croatia, get an International Driving Permit from AAA before the trip.'],
  ['Two-ticket connection','On Jun 8 in Athens we pick up our bags and check them in again. The gap is 1¾ hours, so move quickly. If the Split flight runs late, Kiwi\'s guarantee covers the rebooking.'],
- ['Budget','About $1,993 each for flights and boats and $1,154 for the Airbnbs: about $3,146 each before food and activities. Prices checked December 28, 2026.']
+ ['Budget','About $1,981 per person for flights and boats, plus a $1,154 share of the Airbnbs: about $3,135 each before food and activities. Prices checked December 28, 2026.']
 ];
 
-const fl=flights.reduce((s,f)=>s+(f.g?f.g/N:0),0)+BOATS, st=stays.reduce((s,c)=>s+c.opts.find(o=>o.pick).g/N,0);
+const fl=flights.reduce((s,f)=>s+(f.p||0),0)+BOATS, st=stays.reduce((s,c)=>s+c.opts.find(o=>o.pick).g/N,0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
-$('figs').innerHTML=[[usd(fl),'flights + boats each'],[usd(st),'Airbnbs each'],[usd(fl+st),'each, all in',1]].map(f=>`<div class="${f[2]?'hot':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('figs').innerHTML=[[usd(fl),'flights + boats per person'],[usd(st),'your Airbnb share'],[usd(fl+st),'per person, all in',1]].map(f=>`<div class="${f[2]?'hot':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 $('tabs').innerHTML=tabs.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('');
 
-$('flist').innerHTML=flights.map(f=>`<div class="row${f.boat?' boat':''}"><div class="when"><b>${f.date}</b><span>${f.sub}</span></div><div class="what"><div class="t">${esc(f.t)}</div><div class="d"><b>${f.time}</b></div><div class="d">${esc(f.d)}</div>${f.bag?`<div class="bag">${f.bag}</div>`:''}${f.tag?`<span class="tag">${f.tag}</span>`:''}</div><div class="price">${f.g?`<b>${usd(f.g/N)}</b><span>each · ${usd(f.g)} for 6</span>`:`<b>${f.eur}</b><span>pay at the port or online</span>`}<br><a class="go" href="${f.u}" target="_blank" rel="noopener">${f.ul||'Book on Kiwi.com'}</a></div></div>`).join('')+`<div class="sum"><div><b>${usd(fl)}</b><span>each for all flights and boats</span></div><div><b>${usd(fl*N)}</b><span>for the 6 of us</span></div></div>`;
+$('flist').innerHTML=flights.map(f=>`<div class="row${f.boat?' boat':''}"><div class="when"><b>${f.date}</b><span>${f.sub}</span></div><div class="what"><div class="t">${esc(f.t)}</div><div class="d"><b>${f.time}</b></div><div class="d">${esc(f.d)}</div>${f.bag?`<div class="bag">${f.bag}</div>`:''}${f.tag?`<span class="tag">${f.tag}</span>`:''}</div><div class="price">${f.p?`<b>${usd(f.p)}</b><span>1 person, bag included</span>`:`<b>${f.eur}</b><span>per person, at the port or online</span>`}<br><a class="go" href="${f.u}" target="_blank" rel="noopener">${f.ul||'Book on Kiwi.com'}</a></div></div>`).join('')+`<div class="sum"><div><b>${usd(fl)}</b><span>per person for all flights and boats</span></div></div>`;
 
-$('slist').innerHTML=stays.map(c=>`<div class="city"><div class="when"><h3>${c.city}</h3><span>${c.area}</span><span>${c.dates}</span></div><div class="cards">${c.opts.map(o=>`<div class="card${o.pick?' pick':''}"><div class="t">${esc(o.t)}</div><div class="d">${esc(o.d)}</div><div class="p">${usd(o.g/N)} each <small>· ${usd(o.g)} total</small></div>${o.pick?'<span class="tag">Our pick</span><br>':''}<a class="go" href="${o.u}" target="_blank" rel="noopener">See it on Airbnb</a></div>`).join('')}</div></div>`).join('')+`<div class="sum"><div><b>${usd(st)}</b><span>each for our picks</span></div><div><b>${usd(st*N)}</b><span>for the 6 of us</span></div></div>`;
+$('slist').innerHTML=stays.map(c=>`<div class="city"><div class="when"><h3>${c.city}</h3><span>${c.area}</span><span>${c.dates}</span></div><div class="cards">${c.opts.map(o=>`<div class="card${o.pick?' pick':''}"><div class="t">${esc(o.t)}</div><div class="d">${esc(o.d)}</div><div class="p">${usd(o.g/N)} your share <small>· ${usd(o.g)} for the place</small></div>${o.pick?'<span class="tag">Our pick</span><br>':''}<a class="go" href="${o.u}" target="_blank" rel="noopener">See it on Airbnb</a></div>`).join('')}</div></div>`).join('')+`<div class="sum"><div><b>${usd(st)}</b><span>your share of our picks</span></div><div><b>${usd(st*N)}</b><span>for the places, split 6 ways</span></div></div>`;
 
 const ideas=list=>list.map(c=>`<div class="city"><div class="when"><h3>${c.city}</h3><span>${c.when}</span></div><div class="cards">${c.items.map(i=>`<div class="card"><div class="t">${esc(i[0])}</div><div class="d">${esc(i[1])}</div></div>`).join('')}</div></div>`).join('');
 $('food-list').innerHTML=ideas(food);
@@ -258,7 +259,7 @@ addEventListener('hashchange',()=>{show();scrollTo({top:0})});
 show();
 
 $('copy').onclick=async()=>{
- const txt='Europe trip flights (Jun 1–17, 2027), live prices for 6 with a 25 lb bag each:\n\n'+flights.map(f=>`${f.date} · ${f.t}\n${f.time}${f.g?` · ${usd(f.g/N)} each`:` · ${f.eur}`}\n${f.u}`).join('\n\n')+`\n\nFlights + boats: about ${usd(fl)} each · Airbnbs about ${usd(st)} each · ${usd(fl+st)} all in`;
+ const txt='Europe trip flights (Jun 1–17, 2027). Book your own seat with each link, price is for 1 person with a 25 lb bag:\n\n'+flights.map(f=>`${f.date} · ${f.t}\n${f.time}${f.p?` · ${usd(f.p)}`:` · ${f.eur}`}\n${f.u}`).join('\n\n')+`\n\nFlights + boats: about ${usd(fl)} per person · Airbnb share about ${usd(st)} · ${usd(fl+st)} all in`;
  try{await navigator.clipboard.writeText(txt);$('msg').textContent='Copied. Paste it in the group chat.'}catch(e){$('msg').textContent='Copying was blocked here. Select the list instead.'}
 };
 }
