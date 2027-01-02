@@ -92,9 +92,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
     <circle cx="172" cy="92" r="9" fill="#fff" stroke="#ff5a3c" stroke-width="4"/>
     <text x="140" y="64" font-size="30" font-weight="800">London</text><text x="160" y="128" font-size="21" fill="#cfe3f4">1 night</text>
     <circle cx="390" cy="196" r="9" fill="#fff" stroke="#ff5a3c" stroke-width="4"/>
-    <text x="408" y="178" font-size="30" font-weight="800">Hvar</text><text x="408" y="206" font-size="21" fill="#cfe3f4">5 nights, via Split</text>
+    <text x="408" y="178" font-size="30" font-weight="800">Hvar</text><text x="408" y="206" font-size="21" fill="#cfe3f4">4 nights, via Split</text>
     <circle cx="566" cy="282" r="9" fill="#fff" stroke="#ff5a3c" stroke-width="4"/>
-    <text x="632" y="262" font-size="30" font-weight="800" text-anchor="end">Mykonos</text><text x="548" y="322" font-size="21" fill="#cfe3f4" text-anchor="end">5 nights</text>
+    <text x="632" y="262" font-size="30" font-weight="800" text-anchor="end">Mykonos</text><text x="548" y="322" font-size="21" fill="#cfe3f4" text-anchor="end">6 nights</text>
     <circle cx="112" cy="262" r="9" fill="#fff" stroke="#ff5a3c" stroke-width="4"/>
     <text x="130" y="254" font-size="30" font-weight="800">Madrid</text><text x="130" y="290" font-size="21" fill="#cfe3f4">4 nights</text>
    </g>
@@ -106,18 +106,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <main class="wrap">
  <section id="flights">
   <h2>Flights and boats</h2>
-  <p class="lead">Everyone books their own seat: each link opens the flight on Kiwi.com for 1 traveler with a bag of up to 25 lb. Where an airline won't take that in the cabin, the price includes a checked bag. Prices checked December 28, 2026. Nothing is booked yet, and fares change.</p>
+  <p class="lead">Everyone books their own seat. Each link opens Expedia for 1 traveler, already filtered to the airline and date. Pick the flight at the time shown. Every flight is one ticket, and each price includes a bag of up to 25 lb (where a bag costs extra, that's an estimate). Prices checked on Expedia January 1, 2027. Nothing is booked yet, and fares change.</p>
   <div id="flist"></div>
   <div class="btns">
    <button id="copy">Copy flights for the group chat</button>
-   <a class="go" href="https://claude.ai/artifact/GcWenG6CSNmjoEJ8TuzzcC" target="_blank" rel="noopener">Compare other flight options (group prices)</a>
   </div>
   <div id="msg" role="status"></div>
  </section>
 
  <section id="airbnb" hidden>
   <h2>Airbnbs</h2>
-  <p class="lead">Whole places with 3+ bedrooms for 6, all walkable to the center. One person books each place for all 6 and the rest pay them back, so each shows your share. Prices are Airbnb's totals with fees, seen on December 28, 2026. Our pick is outlined. Two backups follow it.</p>
+  <p class="lead">Whole places with 3+ bedrooms for 6, all walkable to the center. One person books each place for all 6 and the rest pay them back, so each shows your share. Prices are Airbnb's totals with fees, seen on January 1, 2027. Our pick is outlined. Two backups follow it.</p>
   <div id="slist"></div>
  </section>
 
@@ -139,21 +138,22 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  </section>
 </main>
 
-<footer><div class="wrap">Prices checked December 28, 2026. This page updates as plans change.</div></footer>
+<footer><div class="wrap">Prices checked January 1, 2027. This page updates as plans change.</div></footer>
 
 <script>
 {
 const N=6,usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const tabs=[['flights','Flights'],['airbnb','Airbnbs'],['food','Food'],['excursions','Excursions'],['misc','Good to know']];
 
+const E=(f,t,d,c)=>`https://www.expedia.com/Flights-Search?trip=oneway&leg1=from:${f},to:${t},departure:${d}/2027TANYT&passengers=adults:1&options=cabinclass:economy,carrier:${c}&mode=search`;
 const flights=[
- {date:'Tue Jun 1',sub:'overnight',t:'Miami → London Heathrow',time:'8:55 PM → 10:50 AM (Jun 2)',d:'Nonstop. Flown by American or British Airways, sold as Iberia IB4251.',bag:'25 lb bag fits in the cabin',p:528,u:'https://kiwi.com/u/yzvjb7ftgt'},
- {date:'Thu Jun 3',sub:'',t:'London Gatwick → Split',time:'10:45 AM → 2:15 PM',d:'easyJet, nonstop.',bag:'Large cabin bag (15 kg) included, 25 lb fits',p:243,u:'https://kiwi.com/u/k8rrbdu6d8'},
+ {date:'Tue Jun 1',sub:'overnight',t:'Miami → London Heathrow',time:'8:55 PM → 10:50 AM (Jun 2)',d:'American Airlines, nonstop. Pick the 8:55 PM American flight in the results.',bag:'Your 25 lb bag fits in the cabin. American has no weight limit for carry-ons.',p:466,u:E('MIA','LHR','6/1','AA')},
+ {date:'Thu Jun 3',sub:'',t:'London Gatwick → Split',time:'10:45 AM → 2:15 PM',d:'easyJet U28599, nonstop.',bag:'Expedia\'s $166 fare covers only a small under-seat bag. Add easyJet\'s large cabin bag (15 kg, about $50) so your 25 lb bag fits.',p:166,bx:50,u:E('LGW','SPU','6/3','U2')},
  {boat:1,date:'Thu Jun 3',sub:'afternoon',t:'Boat: Split → Hvar Town',time:'About 3 or 4 PM · 1 hour',d:'Krilo catamaran. The 2:30 PM Jadrolinija boat leaves before we can reach the port. Krilo\'s 2027 times aren\'t out yet. Backup: the car ferry to Stari Grad, then a 20-minute taxi.',eur:'€25',u:'https://krilo.hr/en/',ul:'Krilo timetables'},
- {boat:1,date:'Tue Jun 8',sub:'morning',t:'Boat: Hvar Town → Split',time:'11:30 AM → 12:35 PM',d:'Jadrolinija catamaran, line 641.',eur:'€25',u:'https://www.jadrolinija.hr/en/travel/split-hvar',ul:'Jadrolinija timetable'},
- {date:'Tue Jun 8',sub:'',t:'Split → Athens → Mykonos',time:'5:55 PM → 11:05 PM',d:'Croatia Airlines OU304, then Aegean A3382. Two tickets: pick up the bags in Athens and check them in again (1¾ h).',bag:'Checked bag included on both flights',p:292,u:'https://kiwi.com/u/7bvx25fc49',tag:'Two tickets'},
- {date:'Sun Jun 13',sub:'',t:'Mykonos → Athens → Madrid',time:'8:50 AM → 1:20 PM',d:'SKY express GQ231 + GQ920, one ticket, 1-hour change in Athens.',bag:'Checked bag included',p:255,u:'https://kiwi.com/u/tt4msnsyzr'},
- {date:'Thu Jun 17',sub:'',t:'Madrid → Miami',time:'4:25 PM → 8:05 PM',d:'Nonstop. Flown by Iberia, sold as Finnair AY5641.',bag:'Checked bag included',p:605,u:'https://kiwi.com/u/qvvh9n9q3n'}
+ {boat:1,date:'Mon Jun 7',sub:'morning',t:'Boat: Hvar Town → Split',time:'11:30 AM → 12:35 PM',d:'Jadrolinija catamaran, line 641. Then a 30-minute taxi to Split airport.',eur:'€25',u:'https://www.jadrolinija.hr/en/travel/split-hvar',ul:'Jadrolinija timetable'},
+ {date:'Mon Jun 7',sub:'',t:'Split → Vienna → Mykonos',time:'3:05 PM → 8:40 PM',d:'Austrian Airlines OS612, then OS831. One ticket: bags go straight through to Mykonos, with a 1 h 10 min change in Vienna.',bag:'Austrian\'s cabin limit is 8 kg, so check the bag: about $50 extra, or pick the Classic fare that includes one.',p:248,bx:50,u:E('SPU','JMK','6/7','OS')},
+ {date:'Sun Jun 13',sub:'',t:'Mykonos → Athens → Madrid',time:'8:50 AM → 1:20 PM',d:'SKY express GQ231, then GQ920. One ticket, 55-minute change in Athens.',bag:'Check the bag. If the fare you pick doesn\'t include one, it\'s about $40.',p:216,bx:40,u:E('JMK','MAD','6/13','GQ')},
+ {date:'Thu Jun 17',sub:'',t:'Madrid → Miami',time:'4:25 PM → 8:05 PM',d:'Iberia IB337, nonstop.',bag:'Iberia\'s cabin limit is 10 kg, so check the bag: about $75 on the Basic fare, or pick the Standard fare that includes one.',p:463,bx:75,u:E('MAD','MIA','6/17','IB')}
 ];
 const BOATS=58;
 const AB=(id,i,o)=>`https://www.airbnb.com/rooms/${id}?adults=6&check_in=2027-06-${i}&check_out=2027-06-${o}`;
@@ -162,14 +162,14 @@ const stays=[
   {t:'3 Bed, by Buckingham Palace',d:'4.75 ★ (59) · 3 bedrooms, 1 bath. Short walk to Victoria and the Gatwick Express.',g:889,u:AB('1196869555766853622','02','03'),pick:1},
   {t:'Spacious 3-bedroom flat, Victoria and Pimlico',d:'4.92 ★ (13) · 3 bedrooms, 1½ baths.',g:1187,u:AB('1755272121004646084','02','03')},
   {t:'Interior-designed apartment',d:'5.0 ★ (17) · 3 bedrooms, 2 baths.',g:1637,u:AB('973046632895824344','02','03')}]},
- {city:'Hvar',area:'Hvar Town',dates:'Jun 3 → Jun 8 · 5 nights',opts:[
-  {t:'Cozy stone house with terrace, town center',d:'4.99 ★ (71) · 3 bedrooms, 2 baths, steps from the harbor.',g:1595,u:AB('1155581372940676443','03','08'),pick:1},
-  {t:'Apartment MORE',d:'4.9 ★ (116) · 3 bedrooms, 3 baths.',g:1227,u:AB('2934268','03','08')},
-  {t:'Historic Center',d:'4.96 ★ (170) · 3 bedrooms, 3 baths in the old town.',g:2475,u:AB('14457977','03','08')}]},
- {city:'Mykonos',area:'Mykonos Town',dates:'Jun 8 → Jun 13 · 5 nights',opts:[
-  {t:'M Residence Little Venice',d:'4.97 ★ (72) · 3 bedrooms, 2 baths, by the sunset bars and windmills.',g:2568,u:AB('35642394','08','13'),pick:1},
-  {t:'Drafies House',d:'5.0 ★ (13) · 3 bedrooms, 2 baths. Cheapest in town.',g:1531,u:AB('43163773','08','13')},
-  {t:'Cosmo Luxe, rooftop jacuzzi',d:'4.78 ★ (143) · 3 bedrooms, 3 baths, sea view.',g:3389,u:AB('34897941','08','13')}]},
+ {city:'Hvar',area:'Hvar Town',dates:'Jun 3 → Jun 7 · 4 nights',opts:[
+  {t:'Cozy stone house with terrace, town center',d:'4.99 ★ (71) · 3 bedrooms, 2 baths, steps from the harbor.',g:1269,u:AB('1155581372940676443','03','07'),pick:1},
+  {t:'Apartment MORE',d:'4.9 ★ (116) · 3 bedrooms, 3 baths.',g:980,u:AB('2934268','03','07')},
+  {t:'Historic Center',d:'4.96 ★ (170) · 3 bedrooms, 3 baths in the old town.',g:1967,u:AB('14457977','03','07')}]},
+ {city:'Mykonos',area:'Mykonos Town',dates:'Jun 7 → Jun 13 · 6 nights',opts:[
+  {t:'M Residence Little Venice',d:'4.97 ★ (72) · 3 bedrooms, 2 baths, by the sunset bars and windmills.',g:2988,u:AB('35642394','07','13'),pick:1},
+  {t:'KalAnAn apartment, sunset views',d:'4.95 ★ (130) · 3 bedrooms, 3 baths. 10-minute walk into town. Cheapest good option.',g:2570,u:AB('29046025','07','13')},
+  {t:'Cosmo Luxe, rooftop jacuzzi',d:'4.78 ★ (143) · 3 bedrooms, 3 baths, sea view.',g:3904,u:AB('34897941','07','13')}]},
  {city:'Madrid',area:'Sol and Plaza Mayor',dates:'Jun 13 → Jun 17 · 4 nights',opts:[
   {t:'Regio Esquinazo, Calle Mayor',d:'4.8 ★ (269) · 3 bedrooms, 2½ baths, by Plaza Mayor and the tapas bars.',g:1869,u:AB('640453396456879662','13','17'),pick:1},
   {t:'Downtown, Gran Vía and Sol',d:'4.79 ★ (110) · 3 bedrooms, 2 baths.',g:1621,u:AB('699179837334682179','13','17')},
@@ -180,12 +180,12 @@ const food=[
   ['Borough Market','Street food stalls under the railway arches at London Bridge. Graze for lunch.'],
   ['Dishoom','Bombay-style café. The bacon naan and black daal are the famous ones. Expect a queue at dinner.'],
   ['Flat Iron','Cheap, good steak in central London. Easy for six.']]},
- {city:'Hvar',when:'Jun 3–8',items:[
+ {city:'Hvar',when:'Jun 3–7',items:[
   ['Try: peka','Meat or octopus slow-cooked under an iron bell. Order a day ahead at a konoba.'],
   ['Konoba Menego','Old-town konoba up the steps from the square: Dalmatian plates, local wine.'],
   ['Dalmatino','Busy steak and fish place in the center. Book ahead.'],
   ['Try: gregada','Hvar fish stew with potatoes. Look for it at any konoba.']]},
- {city:'Mykonos',when:'Jun 8–13',items:[
+ {city:'Mykonos',when:'Jun 7–13',items:[
   ['Kiki\'s Tavern','Grill above Agios Sostis beach. No reservations, no electricity, a long wait. Go early.'],
   ['Niko\'s Taverna','Classic taverna in town near the old port: grilled fish and Greek salads.'],
   ['Fokos Taverna','On a quiet north-coast beach. Good to pair with an ATV day.'],
@@ -202,13 +202,13 @@ const ex=[
   ['Sky Garden','Free rooftop garden with views over the city. Book the free tickets online in advance.'],
   ['South Bank walk','From Westminster Bridge along the Thames to Borough Market and Tower Bridge.'],
   ['Santander bikes in Hyde Park','Pick up a rental bike at a dock and ride the park loop.']]},
- {city:'Hvar',when:'Jun 3–8',items:[
+ {city:'Hvar',when:'Jun 3–7',items:[
   ['Pakleni Islands by water taxi or kayak','Cross to the islands off Hvar Town for swimming. Carpe Diem Beach is on one of them.'],
   ['Hike up to Fortica','Short, steep climb to the fortress above town. Go at sunset.'],
   ['Blue Cave and Vis by speedboat','Full-day boat trip with swim stops. Book a day or two ahead.'],
   ['Hula Hula Beach Bar','Sunset drinks and a DJ on the rocks west of town, then out in Hvar Town.'],
   ['Scooters or e-bikes','Ride to Dubovica beach and the lavender villages inland.']]},
- {city:'Mykonos',when:'Jun 8–13',items:[
+ {city:'Mykonos',when:'Jun 7–13',items:[
   ['ATV day around the island','Rent ATVs and hop between beaches. US licence holders need an International Driving Permit.'],
   ['Little Venice and the windmills at sunset','Walk from the Airbnb. Get there early for a seat.'],
   ['Paradise and Super Paradise','The party beaches, then Cavo Paradiso for a late night.'],
@@ -223,25 +223,25 @@ const ex=[
   ['Rooftop at Círculo de Bellas Artes','Drinks with a view over Gran Vía.']]}
 ];
 const misc=[
- ['Booking','Everyone books their own flights from the links on the Flights tab, with their own name and passport details. Book the same flights so we travel together. The two Split–Hvar boats are bought at the port or online.'],
- ['Bags','Everyone brings one bag up to 25 lb. On American, BA and easyJet it goes in the cabin. On Iberia, Croatia Airlines, Aegean and SKY express it must be checked, and that\'s already paid for in the prices here.'],
+ ['Booking','Everyone books their own flights on Expedia from the links on the Flights tab, with their own name and passport details. Each link shows only that airline on that day: pick the one at the time listed, so we all end up on the same planes. The two Split–Hvar boats are bought at the port or online.'],
+ ['Bags','Everyone brings one bag up to 25 lb. On American it goes in the cabin. On easyJet, add the large cabin bag. On Austrian, SKY express and Iberia it must be checked. The prices here include an estimate for each bag.'],
  ['UK entry','US citizens need a UK Electronic Travel Authorisation (ETA) before flying to London. Apply on the UK government\'s ETA app or website a few weeks ahead.'],
  ['EU entry','Check whether the EU\'s ETIAS travel authorisation has started before you fly. If it has, apply online before the trip. Passports should be valid for at least 3 months after Jun 17, 2027.'],
  ['Money','Croatia, Greece and Spain all use the euro. London uses pounds. Cards work almost everywhere. Carry some cash for boats, beach bars and taxis on the islands.'],
  ['Plugs','The UK uses type G plugs. Croatia, Greece and Spain use type C and F. Bring one adapter for each.'],
  ['Driving','For ATVs or scooters in Greece and Croatia, get an International Driving Permit from AAA before the trip.'],
- ['Two-ticket connection','On Jun 8 in Athens we pick up our bags and check them in again. The gap is 1¾ hours, so move quickly. If the Split flight runs late, Kiwi\'s guarantee covers the rebooking.'],
- ['Budget','About $1,981 per person for flights and boats, plus a $1,154 share of the Airbnbs: about $3,135 each before food and activities. Prices checked December 28, 2026.']
+ ['Jun 7 travel day','Boat from Hvar at 11:30 AM, into Split at 12:35 PM, taxi to the airport by about 1:15 PM for the 3:05 PM Austrian flight. One ticket to Mykonos, so bags are checked through in Vienna and the airline rebooks us if the first flight is late.'],
+ ['Budget','About $1,832 per person for flights, bags and boats, plus a $1,169 share of the Airbnbs: about $3,001 each before food and activities. Prices checked January 1, 2027.']
 ];
 
-const fl=flights.reduce((s,f)=>s+(f.p||0),0)+BOATS, st=stays.reduce((s,c)=>s+c.opts.find(o=>o.pick).g/N,0);
+const fl=flights.reduce((s,f)=>s+(f.p||0)+(f.bx||0),0)+BOATS, st=stays.reduce((s,c)=>s+c.opts.find(o=>o.pick).g/N,0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
 $('figs').innerHTML=[[usd(fl),'flights + boats per person'],[usd(st),'your Airbnb share'],[usd(fl+st),'per person, all in',1]].map(f=>`<div class="${f[2]?'hot':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 $('tabs').innerHTML=tabs.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('');
 
-$('flist').innerHTML=flights.map(f=>`<div class="row${f.boat?' boat':''}"><div class="when"><b>${f.date}</b><span>${f.sub}</span></div><div class="what"><div class="t">${esc(f.t)}</div><div class="d"><b>${f.time}</b></div><div class="d">${esc(f.d)}</div>${f.bag?`<div class="bag">${f.bag}</div>`:''}${f.tag?`<span class="tag">${f.tag}</span>`:''}</div><div class="price">${f.p?`<b>${usd(f.p)}</b><span>1 person, bag included</span>`:`<b>${f.eur}</b><span>per person, at the port or online</span>`}<br><a class="go" href="${f.u}" target="_blank" rel="noopener">${f.ul||'Book on Kiwi.com'}</a></div></div>`).join('')+`<div class="sum"><div><b>${usd(fl)}</b><span>per person for all flights and boats</span></div></div>`;
+$('flist').innerHTML=flights.map(f=>`<div class="row${f.boat?' boat':''}"><div class="when"><b>${f.date}</b><span>${f.sub}</span></div><div class="what"><div class="t">${esc(f.t)}</div><div class="d"><b>${f.time}</b></div><div class="d">${esc(f.d)}</div>${f.bag?`<div class="bag">${f.bag}</div>`:''}</div><div class="price">${f.p?`<b>${usd(f.p+(f.bx||0))}</b><span>${f.bx?`1 person: ${usd(f.p)} fare + about ${usd(f.bx)} for the bag`:'1 person, bag included'}</span>`:`<b>${f.eur}</b><span>per person, at the port or online</span>`}<br><a class="go" href="${f.u}" target="_blank" rel="noopener">${f.ul||'Find it on Expedia'}</a></div></div>`).join('')+`<div class="sum"><div><b>${usd(fl)}</b><span>per person for all flights and boats</span></div></div>`;
 
 $('slist').innerHTML=stays.map(c=>`<div class="city"><div class="when"><h3>${c.city}</h3><span>${c.area}</span><span>${c.dates}</span></div><div class="cards">${c.opts.map(o=>`<div class="card${o.pick?' pick':''}"><div class="t">${esc(o.t)}</div><div class="d">${esc(o.d)}</div><div class="p">${usd(o.g/N)} your share <small>· ${usd(o.g)} for the place</small></div>${o.pick?'<span class="tag">Our pick</span><br>':''}<a class="go" href="${o.u}" target="_blank" rel="noopener">See it on Airbnb</a></div>`).join('')}</div></div>`).join('')+`<div class="sum"><div><b>${usd(st)}</b><span>your share of our picks</span></div><div><b>${usd(st*N)}</b><span>for the places, split 6 ways</span></div></div>`;
 
@@ -259,7 +259,7 @@ addEventListener('hashchange',()=>{show();scrollTo({top:0})});
 show();
 
 $('copy').onclick=async()=>{
- const txt='Europe trip flights (Jun 1–17, 2027). Book your own seat with each link, price is for 1 person with a 25 lb bag:\n\n'+flights.map(f=>`${f.date} · ${f.t}\n${f.time}${f.p?` · ${usd(f.p)}`:` · ${f.eur}`}\n${f.u}`).join('\n\n')+`\n\nFlights + boats: about ${usd(fl)} per person · Airbnb share about ${usd(st)} · ${usd(fl+st)} all in`;
+ const txt='Europe trip flights (Jun 1–17, 2027). Book your own seat with each link, search on Expedia, pick the flight at the time shown. Price is for 1 person with a 25 lb bag:\n\n'+flights.map(f=>`${f.date} · ${f.t}\n${f.time}${f.p?` · about ${usd(f.p+(f.bx||0))} with bag`:` · ${f.eur}`}\n${f.u}`).join('\n\n')+`\n\nFlights + boats: about ${usd(fl)} per person · Airbnb share about ${usd(st)} · ${usd(fl+st)} all in`;
  try{await navigator.clipboard.writeText(txt);$('msg').textContent='Copied. Paste it in the group chat.'}catch(e){$('msg').textContent='Copying was blocked here. Select the list instead.'}
 };
 }
